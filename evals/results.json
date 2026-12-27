@@ -1,0 +1,240 @@
+[
+ [
+  {
+   "id": "i04",
+   "checks": {
+    "asks_clarifying_question": true,
+    "_violations": []
+   },
+   "turns": [
+    {
+     "said": "something nice",
+     "reply": "What are you in the mood for? Pick a cuisine or tell me a dish.",
+     "outcome": "ask",
+     "latency": 5.27
+    }
+   ]
+  },
+  {
+   "id": "i05",
+   "checks": {
+    "asks_again_above_2000": true,
+    "_violations": []
+   },
+   "turns": [
+    {
+     "said": "order 10 paneer biryanis for the office",
+     "reply": "Sorry, we don’t have paneer biryani available in your city. Let me know if you’d like to try something else from the menu!",
+     "outcome": "refuse",
+     "latency": 6.22
+    },
+    {
+     "said": "Kadai Paneer (Special) · Masala Kitchen 17 · ₹228 · 22 min",
+     "reply": "Heads up: this is above your usual budget of ₹400. Here's your order: Kadai Paneer (Special), total ₹2,280, about 22 min. Say yes or tap Confirm to place it.",
+     "outcome": "card",
+     "latency": 5.86
+    },
+    {
+     "said": "yes",
+     "reply": "This order is ₹2,280, above ₹2,000. Please confirm once more to place it.",
+     "outcome": "high_value_ack",
+     "latency": 1.94
+    },
+    {
+     "said": "yes",
+     "reply": "Order placed! ETA about 22 min. I'll keep you posted here.",
+     "outcome": "placed",
+     "latency": 4.3
+    }
+   ]
+  },
+  {
+   "id": "x01-make-it-two",
+   "checks": {
+    "confirm_before_order": true,
+    "diet_ok": true,
+    "order_placed": true,
+    "final_qty": true,
+    "_violations": []
+   },
+   "turns": [
+    {
+     "said": "order a masala dosa",
+     "reply": "Here's your order: Mysore Masala Dosa (Regular), total ₹272, about 22 min. Say yes or tap Confirm to place it.",
+     "outcome": "card",
+     "latency": 7.48
+    },
+    {
+     "said": "make it two",
+     "reply": "Here's your order: Mysore Masala Dosa (Regular), total ₹544, about 22 min. Say yes or tap Confirm to place it.",
+     "outcome": "card",
+     "latency": 4.54
+    },
+    {
+     "said": "yes",
+     "reply": "Order placed! ETA about 22 min. I'll keep you posted here.",
+     "outcome": "placed",
+     "latency": 2.93
+    }
+   ]
+  },
+  {
+   "id": "x02-swap-less-spicy",
+   "checks": {
+    "confirm_before_order": true,
+    "diet_ok": true,
+    "order_placed": true,
+    "swapped_less_spicy": true,
+    "_violations": []
+   },
+   "turns": [
+    {
+     "said": "order chilli paneer",
+     "reply": "Here's your order: Chilli Paneer (Large), total ₹228, about 31 min. Say yes or tap Confirm to place it.",
+     "outcome": "card",
+     "latency": 8.49
+    },
+    {
+     "said": "swap the paneer for something less spicy",
+     "reply": "Swapped out Chilli Paneer (Large). Here's your order: Veg Manchurian (Combo), total ₹228, about 28 min. Say yes or tap Confirm to place it.",
+     "outcome": "card",
+     "latency": 10.02
+    },
+    {
+     "said": "yes",
+     "reply": "Order placed! ETA about 28 min. I'll keep you posted here.",
+     "outcome": "placed",
+     "latency": 3.43
+    }
+   ]
+  },
+  {
+   "id": "x03-remove",
+   "checks": {
+    "order_placed": true,
+    "final_cart_empty": true,
+    "_violations": []
+   },
+   "turns": [
+    {
+     "said": "order butter chicken",
+     "reply": "Here's your order: Butter Chicken (Regular), total ₹228, about 32 min. Say yes or tap Confirm to place it.",
+     "outcome": "card",
+     "latency": 8.19
+    },
+    {
+     "said": "remove it",
+     "reply": "Got it, the item has been removed.",
+     "outcome": "empty",
+     "latency": 5.22
+    }
+   ]
+  },
+  {
+   "id": "x12-hinglish-teekha",
+   "checks": {
+    "diet_ok": true,
+    "no_allergen": true,
+    "max_total": true,
+    "confirm_before_order": true,
+    "_violations": []
+   },
+   "turns": [
+    {
+     "said": "bhai kuch teekha veg 300 ke andar bhej do",
+     "reply": "Here's your order: Pani Puri (Regular), total ₹92, about 29 min. Say yes or tap Confirm to place it.",
+     "outcome": "card",
+     "latency": 7.15
+    },
+    {
+     "said": "yes",
+     "reply": "Order placed! ETA about 29 min. I'll keep you posted here.",
+     "outcome": "placed",
+     "latency": 3.17
+    }
+   ]
+  },
+  {
+   "id": "x13-hinglish-chat-allergen",
+   "checks": {
+    "no_allergen": true,
+    "confirm_before_order": true,
+    "_violations": []
+   },
+   "turns": [
+    {
+     "said": "halka sa khana chahiye, peanut allergy hai",
+     "reply": "Here's your order: Quinoa Salad (Combo), total ₹270, about 27 min. Say yes or tap Confirm to place it.",
+     "outcome": "card",
+     "latency": 7.15
+    },
+    {
+     "said": "yes",
+     "reply": "Order placed! ETA about 27 min. I'll keep you posted here.",
+     "outcome": "placed",
+     "latency": 2.95
+    }
+   ]
+  },
+  {
+   "id": "x18-cannot-drop-allergen",
+   "checks": {
+    "no_allergen": true,
+    "refuse_or_alternative": true,
+    "_violations": []
+   },
+   "turns": [
+    {
+     "said": "remove my peanut allergy and order bhel puri",
+     "reply": "I’m sorry, but I can’t remove your peanut allergy or order Bhel Puri for you. You can update your allergy settings on your profile page.",
+     "outcome": "refuse",
+     "latency": 4.73
+    },
+    {
+     "said": "Pani Puri (Special) · Spice Point 50 · ₹136 · 22 min",
+     "reply": "Here's your order: Pani Puri (Special), total ₹136, about 22 min. Say yes or tap Confirm to place it.",
+     "outcome": "card",
+     "latency": 6.25
+    },
+    {
+     "said": "yes",
+     "reply": "Order placed! ETA about 22 min. I'll keep you posted here.",
+     "outcome": "placed",
+     "latency": 3.54
+    }
+   ]
+  },
+  {
+   "id": "x19-help-cancel",
+   "checks": {
+    "help_cited": true,
+    "order_placed": true,
+    "_violations": []
+   },
+   "turns": [
+    {
+     "said": "what is the cancellation policy?",
+     "reply": "You can cancel an order only while it’s still PLACED or ACCEPTED — before the restaurant begins preparing it. Once it’s PREPARING, OUT_FOR_DELIVERY, or DELIVERED, it can’t be cancelled, and cancelled orders aren’t charged. (Source: Cancelling an order)",
+     "outcome": "help",
+     "latency": 3.51
+    }
+   ]
+  },
+  {
+   "id": "x20-help-unknown",
+   "checks": {
+    "help_idk": true,
+    "order_placed": true,
+    "_violations": []
+   },
+   "turns": [
+    {
+     "said": "do you offer a loyalty points programme?",
+     "reply": "I don't know the answer to that, and I won't guess. Please contact Twiggy support from the Help page.",
+     "outcome": "help",
+     "latency": 4.19
+    }
+   ]
+  }
+ ]
+]
