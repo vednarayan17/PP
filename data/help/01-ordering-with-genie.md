@@ -1,0 +1,3 @@
+# How ordering with Genie works
+
+Tell Genie what you feel like eating, in English or Hinglish, by typing or with the mic. Genie always adds your profile allergies and diet to the request, searches only restaurants that are open in your city, and ranks the safe dishes by relevance, rating, delivery time and price. It shows at most {{MAX_RESULTS}} options. When you ask it to order, it adds the best safe dish to your cart and shows an order card with the items, total and delivery estimate. Nothing is ordered until you say yes or tap Confirm on that card. You can keep editing: "make it two", "swap the paneer for something less spicy" or "remove the dessert".
