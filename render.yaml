@@ -1,0 +1,38 @@
+# Render Blueprint: one Docker web service in Singapore (close to Neon ap-southeast-1 and to India).
+services:
+  - type: web
+    name: twiggy-genie
+    runtime: docker
+    region: singapore
+    plan: starter
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL        # Neon connection string (sslmode=require)
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ALLOWED_ORIGINS     # your Render URL, e.g. https://twiggy-genie.onrender.com
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: EMBED_MODEL
+        value: gemini-embedding-001
+      - key: CONFIRMATION_TTL_SECONDS
+        value: "300"
+      - key: HIGH_VALUE_THRESHOLD_INR
+        value: "2000"
+      - key: RIDER_SPEED_KMPH
+        value: "25"
+      - key: ROAD_FACTOR
+        value: "1.35"
+      - key: HANDOFF_MINUTES
+        value: "3"
+      - key: SIM_SPEED
+        value: "1"
