@@ -1,0 +1,8 @@
+.env
+design-chat.pdf
+design-choices.pdf
+__pycache__/
+.venv/
+.hypothesis/
+.pytest_cache/
+*.log
