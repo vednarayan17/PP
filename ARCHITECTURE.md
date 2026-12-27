@@ -1,4 +1,4 @@
-# Twiggy Genie
+﻿# Twiggy Genie
 
 Food ordering over MCP for Twiggy, a food delivery app in 6 Indian cities. One Python service with three parts:
 
@@ -6,18 +6,18 @@ Food ordering over MCP for Twiggy, a food delivery app in 6 Indian cities. One P
 2. **Twiggy MCP server:** remote, Streamable HTTP at `/mcp`, one bearer token per user, 9 typed tools.
 3. **Genie:** Twiggy's web chat agent. It calls the same MCP tools as any outside client, with streaming replies, a visible tool-call trace, a live cart and live order tracking. Hinglish and voice are supported.
 
-**Live:** https://twiggy-genie.onrender.com (free hosting, so the first visit after idle can take up to a minute)
+**Live:** https://twiggy-genie-xnsl.onrender.com (free hosting, so the first visit after idle can take up to a minute)
 
 ## Try it
 
 - **Web:** open the live URL, click **Sign in → Try as guest** (veg, no peanuts, Bengaluru), and type what you want. Genie shows an order card and orders only after you say yes.
 - **Token for MCP:**
   ```
-  curl -X POST https://twiggy-genie.onrender.com/api/eval/token \
+  curl -X POST https://twiggy-genie-xnsl.onrender.com/api/eval/token \
     -H "Content-Type: application/json" \
     -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
   ```
-- **MCP client** (MCP Inspector, Claude Desktop): transport Streamable HTTP, URL `https://twiggy-genie.onrender.com/mcp`, header `Authorization: Bearer <token>`.
+- **MCP client** (MCP Inspector, Claude Desktop): transport Streamable HTTP, URL `https://twiggy-genie-xnsl.onrender.com/mcp`, header `Authorization: Bearer <token>`.
 
 ## MCP tools
 
