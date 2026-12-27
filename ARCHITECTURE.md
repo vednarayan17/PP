@@ -116,3 +116,26 @@ dataset/    restaurants, dishes, sample intents
 evals/      run_evals.py, extra_cases.json
 tests/      core and MCP tests
 ```
+
+## Test login
+Open the live URL and click **Sign in ? Try as guest** (veg, peanut allergy, Bengaluru). For MCP, create a token with `POST /api/eval/token` (see "Try it").
+
+## Data model (Postgres)
+- `restaurants`, `dishes`, `base_dishes` (46 canonical dishes with FTS, trigram and pgvector indexes)
+- `users` (diet, allergens, city, address, budget)
+- carts with versioned items (optimistic locking)
+- `confirmations` (SHA-256 cart hash, 5-minute expiry, single use)
+- `orders`, `order_events` (durable simulator via `next_transition_at`)
+- `turn_events`, `llm_calls` (traces, tokens, latency, cost)
+- `help_docs` (help pages for the help RAG)
+
+## Trade-offs
+- Rules in code, not prompts: safer and testable, but less flexible wording.
+- Two LLM calls per turn: lower latency and cost than multi-agent designs.
+- Groq free tier: fast, but the quota limited evals to 1 run per case.
+- One service with Postgres: simple to deploy, but no separate scaling.
+
+## AI usage log
+- Design: architecture, diagrams, conflict rules, design choices, and pipeline development were done by me.
+- Build: code was written and run with Claude Code from my spec; I reviewed, tested, and deployed it.
+- In the app: Groq gpt-oss-120b (primary), Gemini Flash-Lite (fallback), gemini-embedding-001 (search).
